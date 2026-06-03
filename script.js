@@ -53,7 +53,7 @@
   var barDirty = $('#barDirty');
   if (barDirty) {
     window.addEventListener('load', function () {
-      setTimeout(function () { barDirty.style.width = '88%'; }, 350);
+      setTimeout(function () { barDirty.style.width = '90%'; }, 350);
     });
   }
 
