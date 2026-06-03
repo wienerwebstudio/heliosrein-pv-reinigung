@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HeliosRein — Photovoltaik-Reinigung Wien, NÖ & Burgenland</title>
+<meta name="description" content="Professionelle Photovoltaik-Reinigung mit reinem Wasser. Mehr Ertrag durch saubere Module. Festpreise ab 129 € in Wien, Niederösterreich & Burgenland. Kostenloser ROI-Check." />
+<meta property="og:title" content="HeliosRein — Mehr Ertrag durch saubere Module" />
+<meta property="og:description" content="Professionelle PV-Reinigung in Wien, NÖ & Burgenland. Festpreise, chemiefrei, transparenter ROI-Rechner." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1f3a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffb020'/%3E%3Cg stroke='%23ffb020' stroke-width='2' stroke-linecap='round'%3E%3Cline x1='16' y1='3' x2='16' y2='7'/%3E%3Cline x1='16' y1='25' x2='16' y2='29'/%3E%3Cline x1='3' y1='16' x2='7' y2='16'/%3E%3Cline x1='25' y1='16' x2='29' y2='16'/%3E%3C/g%3E%3C/svg%3E" />
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="#top" class="brand" aria-label="HeliosRein Startseite">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="6" fill="var(--amber)"/><g stroke="var(--amber)" stroke-width="2" stroke-linecap="round"><line x1="16" y1="3" x2="16" y2="6.5"/><line x1="16" y1="25.5" x2="16" y2="29"/><line x1="3" y1="16" x2="6.5" y2="16"/><line x1="25.5" y1="16" x2="29" y2="16"/><line x1="6.7" y1="6.7" x2="9.2" y2="9.2"/><line x1="22.8" y1="22.8" x2="25.3" y2="25.3"/><line x1="6.7" y1="25.3" x2="9.2" y2="22.8"/><line x1="22.8" y1="9.2" x2="25.3" y2="6.7"/></g></svg>
+      </span>
+      <span class="brand__name">Helios<span>Rein</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#ertrag">Ertrag</a>
+      <a href="#rechner">ROI-Rechner</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#abo">Wartungs-Abo</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#angebot" class="btn btn--amber nav__cta">Angebot anfordern</a>
+    <button class="nav__burger" id="burger" aria-label="Menü öffnen" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="wrap hero__grid">
+    <div class="hero__content">
+      <span class="eyebrow"><span class="dot"></span>Wien · Niederösterreich · Burgenland</span>
+      <h1>Mehr Ertrag durch<br><span class="hl">saubere Module.</span></h1>
+      <p class="lead">Verschmutzte Photovoltaik produziert weniger Strom. Wir reinigen Ihre Anlage schonend mit reinem Wasser — chemiefrei, dokumentiert, zum transparenten Festpreis.</p>
+      <div class="hero__actions">
+        <a href="#rechner" class="btn btn--amber btn--lg">Ertrags-Verlust berechnen</a>
+        <a href="#angebot" class="btn btn--ghost btn--lg">Festpreis-Angebot</a>
+      </div>
+      <ul class="hero__trust">
+        <li><strong>Reines Wasser</strong>statt Chemie</li>
+        <li><strong>Festpreis</strong>ab 129&nbsp;€</li>
+        <li><strong>Antwort</strong>in 48&nbsp;Stunden</li>
+      </ul>
+    </div>
+    <aside class="hero__panel" aria-label="Live-Verschmutzungsbeispiel">
+      <div class="panel__head">
+        <span class="panel__label">Ertrags-Monitor</span>
+        <span class="panel__pill" id="panelPill">Verschmutzt</span>
+      </div>
+      <div class="panel__bars">
+        <div class="bar">
+          <div class="bar__track"><div class="bar__fill bar__fill--dirty" id="barDirty"></div></div>
+          <div class="bar__meta"><span>Verschmutzt</span><span class="mono" id="dirtyVal">−12 %</span></div>
+        </div>
+        <div class="bar">
+          <div class="bar__track"><div class="bar__fill bar__fill--clean"></div></div>
+          <div class="bar__meta"><span>Nach Reinigung</span><span class="mono">100 %</span></div>
+        </div>
+      </div>
+      <div class="panel__foot">
+        <div><span class="mono big" id="panelKwh">820</span><span class="unit">kWh / Jahr Verlust</span></div>
+        <div><span class="mono big" id="panelEur">~ 165 €</span><span class="unit">entgangener Wert</span></div>
+      </div>
+      <p class="panel__note">Beispielanlage 8&nbsp;kWp, verschmutzungsexponiert. Werte standortabhängig — exakt im <a href="#rechner">Rechner</a>.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- LOGOS / SEGMENTS STRIP -->
+<section class="strip" aria-label="Zielgruppen">
+  <div class="wrap strip__inner">
+    <span>Wir reinigen für</span>
+    <div class="strip__items">
+      <span>Eigenheime</span><i></i>
+      <span>Landwirtschaft</span><i></i>
+      <span>Gewerbe &amp; Industrie</span><i></i>
+      <span>PV-Freiflächen</span><i></i>
+      <span>Hausverwaltungen</span>
+    </div>
+  </div>
+</section>
+
+<!-- LEISTUNGEN -->
+<section id="leistungen" class="section">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="eyebrow">Leistungen</span>
+      <h2>Eine Methode. Jede Anlage.</h2>
+      <p class="sec-sub">Schonende Reinigung mit entmineralisiertem Wasser und Teleskop-Bürstensystem — meist vom Boden aus, ohne Kratzer, ohne Chemie. Für Privat und B2B.</p>
+    </header>
+    <div class="cards">
+      <article class="card">
+        <span class="card__no">01</span>
+        <h3>Eigenheim-PV</h3>
+        <p>Aufdach-Anlagen am Einfamilien- oder Reihenhaus. Streifenfrei, rückstandslos, mit Vorher-/Nachher-Doku.</p>
+        <span class="card__price">Festpreis ab <b>129&nbsp;€</b></span>
+      </article>
+      <article class="card">
+        <span class="card__no">02</span>
+        <h3>Landwirtschaft</h3>
+        <p>Stall- und Hallendächer mit hoher Verschmutzung (Staub, Ammoniak, Vogelkot) — hier ist der Ertragsgewinn am größten.</p>
+        <span class="card__price">ab <b>1,80&nbsp;€/m²</b></span>
+      </article>
+      <article class="card">
+        <span class="card__no">03</span>
+        <h3>Gewerbe &amp; Industrie</h3>
+        <p>Logistik-, Produktions- und Supermarktdächer. Mengenrabatt, Rahmenvertrag, Rechnung mit Vorsteuerabzug.</p>
+        <span class="card__price">ab <b>1,60&nbsp;€/m²</b></span>
+      </article>
+      <article class="card">
+        <span class="card__no">04</span>
+        <h3>PV-Freiflächen</h3>
+        <p>Boden- und Parkanlagen ab 40 kWp. Projektkalkulation nach Fläche und Leistung, planbar wiederkehrend.</p>
+        <span class="card__price">Projektangebot</span>
+      </article>
+      <article class="card card--accent">
+        <span class="card__no">05</span>
+        <h3>Drohnen-Zustandscheck</h3>
+        <p>Thermografie-Aufnahme zur Dokumentation auffälliger Module — rein zur Sichtkontrolle, witterungsunabhängig.</p>
+        <span class="card__price">Zusatz ab <b>89&nbsp;€</b></span>
+      </article>
+      <article class="card">
+        <span class="card__no">06</span>
+        <h3>Wartungs-Abo</h3>
+        <p>Fixe Frühjahr-/Herbsttermine, Vorrang, Sichtcheck inklusive — Sie müssen an nichts mehr denken.</p>
+        <span class="card__price">ab <b>99&nbsp;€ / Jahr</b></span>
+      </article>
+    </div>
+    <p class="fineprint">Wir reinigen ausschließlich. Elektrische Wartung, Verkabelung oder Reparaturen führen wir nicht aus — bei Auffälligkeiten verweisen wir an geprüfte Elektro-Partner.</p>
+  </div>
+</section>
+
+<!-- ERTRAG / SOILING -->
+<section id="ertrag" class="section section--dark">
+  <div class="wrap split">
+    <div class="split__text">
+      <span class="eyebrow eyebrow--light">Warum Reinigung?</span>
+      <h2>Schmutz kostet Strom.<br>Aber nicht überall gleich viel.</h2>
+      <p>Staub, Pollen, Saharasand, Moos und Vogelkot legen sich auf die Module und schlucken Licht. In Europa liegt der durchschnittliche Verschmutzungs-Verlust je nach Lage zwischen rund <b>0,9&nbsp;% und 5,3&nbsp;%</b> pro Jahr — in einzelnen Regionen punktuell höher.</p>
+      <p>Bei <b>landwirtschafts- und industrienahen</b> Anlagen werden laut Branchenangaben <b>10–15&nbsp;%</b>, in Extremfällen bis zu <b>30&nbsp;%</b> erreicht. Genau dort lohnt sich Reinigung am meisten.</p>
+      <p class="split__honest">Wir sagen Ihnen ehrlich, ob und wie oft sich eine Reinigung bei <em>Ihrer</em> Anlage rechnet — kein Pauschalversprechen.</p>
+    </div>
+    <div class="split__stats">
+      <div class="stat"><span class="mono stat__num">0,9–5,3%</span><span class="stat__lbl">Ø Verschmutzungs-Verlust in Europa pro Jahr</span></div>
+      <div class="stat"><span class="mono stat__num">bis 30%</span><span class="stat__lbl">Verlust bei Landwirtschaft & Industrienähe</span></div>
+      <div class="stat"><span class="mono stat__num">470.000</span><span class="stat__lbl">PV-Anlagen in Österreich (Ende 2024)</span></div>
+      <div class="stat"><span class="mono stat__num">1–2 J.</span><span class="stat__lbl">empfohlenes Reinigungsintervall (lageabhängig)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI RECHNER -->
+<section id="rechner" class="section">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="eyebrow">ROI-Rechner</span>
+      <h2>Was kostet Sie der Schmutz?</h2>
+      <p class="sec-sub">In 30 Sekunden: geschätzter Mehrertrag durch Reinigung vs. Reinigungskosten. Transparent und ehrlich kalibriert.</p>
+    </header>
+
+    <div class="calc">
+      <form class="calc__form" id="roiForm" novalidate>
+        <div class="field">
+          <label for="kwp">Anlagenleistung</label>
+          <div class="field__row">
+            <input type="range" id="kwp" min="3" max="100" step="1" value="8" />
+            <output class="mono" id="kwpOut">8 kWp</output>
+          </div>
+          <span class="hint">Ungefähre Größe Ihrer Anlage (Eigenheim meist 5–15 kWp).</span>
+        </div>
+
+        <div class="field">
+          <label for="loc">Standort &amp; Lage</label>
+          <select id="loc">
+            <option value="2.0">Stadt / Wohngebiet — wenig Verschmutzung</option>
+            <option value="3.5" selected>Vorstadt / Umland — mittlere Verschmutzung</option>
+            <option value="8.0">Industrienähe / viel Staub</option>
+            <option value="14.0">Landwirtschaft / Stalldach — stark verschmutzt</option>
+          </select>
+          <span class="hint">Bestimmt den geschätzten jährlichen Verschmutzungs-Verlust.</span>
+        </div>
+
+        <div class="field field--grid">
+          <div>
+            <label for="price">Strom-Wert</label>
+            <select id="price">
+              <option value="0.10">Einspeisung ~ 0,10 €/kWh</option>
+              <option value="0.20" selected>Mix Eigenverbrauch ~ 0,20 €/kWh</option>
+              <option value="0.30">Hoher Eigenverbrauch ~ 0,30 €/kWh</option>
+            </select>
+          </div>
+          <div>
+            <label for="last">Letzte Reinigung</label>
+            <select id="last">
+              <option value="1">vor 1 Jahr</option>
+              <option value="2" selected>vor 2 Jahren</option>
+              <option value="3">vor 3+ Jahren / nie</option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <aside class="calc__result" aria-live="polite">
+        <span class="calc__rlabel">Geschätzter entgangener Ertrag</span>
+        <div class="calc__big mono" id="resEur">– €</div>
+        <div class="calc__sub"><span class="mono" id="resKwh">–</span> kWh/Jahr Verlust durch Verschmutzung</div>
+        <hr />
+        <div class="calc__line"><span>Geschätzte Reinigungskosten</span><span class="mono" id="resCost">– €</span></div>
+        <div class="calc__line calc__line--accent"><span id="resVerdictLabel">Empfehlung</span><span class="mono" id="resVerdict">–</span></div>
+        <p class="calc__note" id="resNote">Bewegen Sie die Regler für eine Schätzung.</p>
+        <a href="#angebot" class="btn btn--amber btn--block">Kostenloses Festpreis-Angebot</a>
+        <p class="calc__disclaimer">Schätzung auf Basis branchenüblicher Verschmutzungs-Verluste. Tatsächliche Werte hängen von Modulen, Neigung, Wetter und Standort ab.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ABLAUF -->
+<section id="ablauf" class="section section--soft">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="eyebrow">Ablauf</span>
+      <h2>So einfach läuft's.</h2>
+    </header>
+    <ol class="steps">
+      <li class="step">
+        <span class="step__no mono">1</span>
+        <h3>Anfrage &amp; Angebot</h3>
+        <p>Sie schicken uns Größe und Adresse. Wir melden uns binnen 48&nbsp;Stunden mit einem transparenten Festpreis.</p>
+      </li>
+      <li class="step">
+        <span class="step__no mono">2</span>
+        <h3>Termin &amp; Anfahrt</h3>
+        <p>Wir bündeln Termine regional und kommen mit eigener Wasseraufbereitung und Equipment vorbei.</p>
+      </li>
+      <li class="step">
+        <span class="step__no mono">3</span>
+        <h3>Schonende Reinigung</h3>
+        <p>Entmineralisiertes Wasser und weiche Bürsten — meist vom Boden aus, ohne Chemie, ohne Hochdruck.</p>
+      </li>
+      <li class="step">
+        <span class="step__no mono">4</span>
+        <h3>Doku &amp; Folgeschutz</h3>
+        <p>Vorher-/Nachher-Bilder, Sichtcheck-Notiz und auf Wunsch das Wartungs-Abo für planbare Sauberkeit.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ABO -->
+<section id="abo" class="section">
+  <div class="wrap abo">
+    <div class="abo__text">
+      <span class="eyebrow">HeliosRein Care</span>
+      <h2>Einmal denken.<br>Jahre lang sauber.</h2>
+      <p>Das Wartungs-Abo nimmt Ihnen die Planung ab: feste Termine, Vorrang in der Hauptsaison und ein vergünstigter Preis. Ideal, um den Ertrag dauerhaft zu sichern.</p>
+      <ul class="ticks">
+        <li>Fixer Frühjahr- oder Herbsttermin — wir erinnern Sie</li>
+        <li>10&nbsp;% Vorteil gegenüber Einzelreinigung</li>
+        <li>Vorrang bei Terminengpässen in der Saison</li>
+        <li>Sicht-Check der Anlage inklusive</li>
+        <li>Jährlich kündbar, keine versteckten Kosten</li>
+      </ul>
+      <a href="#angebot" class="btn btn--dark">Abo anfragen</a>
+    </div>
+    <div class="abo__card">
+      <span class="abo__tag">Beliebt für Eigenheime</span>
+      <span class="abo__name">Care Basis</span>
+      <div class="abo__price"><span class="mono">99&nbsp;€</span><span>/ Jahr</span></div>
+      <p class="abo__desc">1 Reinigung pro Jahr für Anlagen bis ~10&nbsp;kWp, inkl. Sichtcheck und Doku.</p>
+      <div class="abo__divider"></div>
+      <ul class="ticks ticks--sm">
+        <li>Vorrang-Termin</li>
+        <li>Erinnerungs-Service</li>
+        <li>Größere Anlagen &amp; B2B: individuelles Care-Paket</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENZEN -->
+<section class="section section--soft">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="eyebrow">Stimmen</span>
+      <h2>Was Kund:innen sagen.</h2>
+      <p class="sec-sub">Platzhalter — echte Bewertungen folgen mit den ersten Aufträgen.</p>
+    </header>
+    <div class="quotes">
+      <figure class="quote">
+        <blockquote>„Nach der Reinigung war der Tagesertrag laut App spürbar höher. Saubere Arbeit, fairer Festpreis, pünktlich."</blockquote>
+        <figcaption><span class="quote__av" aria-hidden="true">MR</span><span><b>Markus R.</b><i>Eigenheim, Mödling</i></span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>„Unser Stalldach war stark verschmutzt. HeliosRein hat sauber kalkuliert und uns ehrlich beraten, wann sich die Reinigung lohnt."</blockquote>
+        <figcaption><span class="quote__av" aria-hidden="true">BH</span><span><b>Birgit H.</b><i>Landwirtschaft, Weinviertel</i></span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>„Rahmenvertrag für drei Hallendächer — unkomplizierte Abwicklung, Rechnung mit Vorsteuerabzug, alles dokumentiert."</blockquote>
+        <figcaption><span class="quote__av" aria-hidden="true">TF</span><span><b>Thomas F.</b><i>Gewerbebetrieb, Wr. Neustadt</i></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <div class="wrap faq">
+    <header class="sec-head sec-head--left">
+      <span class="eyebrow">FAQ</span>
+      <h2>Häufige Fragen.</h2>
+    </header>
+    <div class="acc">
+      <details class="acc__item">
+        <summary>Wie oft sollte ich meine PV-Anlage reinigen lassen?</summary>
+        <p>Lageabhängig. Bei flachen Stadt-Hausdächern mit gutem Regen reicht oft alle 2 Jahre. Bei flach geneigten, industrienahen oder landwirtschaftlichen Anlagen lohnt sich meist jährliche Reinigung. Unser ROI-Rechner gibt eine erste ehrliche Einschätzung.</p>
+      </details>
+      <details class="acc__item">
+        <summary>Beschädigt die Reinigung die Module?</summary>
+        <p>Nein. Wir arbeiten mit weichen Bürsten und entmineralisiertem (reinem) Wasser ohne Hochdruck und ohne Chemie. Das ist die von Herstellern empfohlene schonende Methode und vermeidet Kratzer sowie Kalkränder.</p>
+      </details>
+      <details class="acc__item">
+        <summary>Was kostet eine Reinigung?</summary>
+        <p>Eigenheim-Anlagen ab 129&nbsp;€ Festpreis (bis ~10&nbsp;kWp), darüber nach Fläche. Gewerbe ab 1,60&nbsp;€/m², Landwirtschaft ab 1,80&nbsp;€/m². Sie erhalten immer ein transparentes Festpreis-Angebot vorab.</p>
+      </details>
+      <details class="acc__item">
+        <summary>In welchen Regionen seid ihr tätig?</summary>
+        <p>Wien, Niederösterreich (Speckgürtel, Weinviertel, Wiener Neustadt u.&nbsp;a.) und Burgenland. Für größere B2B- und Freiflächenprojekte auch darüber hinaus auf Anfrage.</p>
+      </details>
+      <details class="acc__item">
+        <summary>Macht ihr auch elektrische Wartung oder Reparaturen?</summary>
+        <p>Nein. Wir sind ein reiner Reinigungsbetrieb. Bei der Reinigung auffällige Module dokumentieren wir und empfehlen geprüfte Elektro-Fachbetriebe für die weitere Prüfung.</p>
+      </details>
+      <details class="acc__item">
+        <summary>Wann ist die beste Zeit für eine Reinigung?</summary>
+        <p>Frühjahr (nach Winter und Saharastaub) und Herbst (vor Laub und Winter) sind ideal. Mit dem Wartungs-Abo legen wir den Termin automatisch passend.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ANGEBOT / KONTAKT -->
+<section id="angebot" class="section section--dark">
+  <div class="wrap contact">
+    <div class="contact__text">
+      <span class="eyebrow eyebrow--light">Angebot anfordern</span>
+      <h2>Festpreis in 48 Stunden.</h2>
+      <p>Sagen Sie uns kurz, worum es geht — wir melden uns mit einem transparenten Angebot. Unverbindlich und kostenlos.</p>
+      <ul class="contact__meta">
+        <li><span>E-Mail</span><a href="mailto:hallo@heliosrein.at">hallo@heliosrein.at</a></li>
+        <li><span>Telefon</span><a href="tel:+436700000000">+43 670 000 00 00</a></li>
+        <li><span>Gebiet</span>Wien · NÖ · Burgenland</li>
+      </ul>
+    </div>
+    <form class="contact__form" id="leadForm" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required placeholder="Vor- und Nachname" />
+        <span class="err" data-for="name"></span>
+      </div>
+      <div class="field field--grid">
+        <div>
+          <label for="email">E-Mail</label>
+          <input type="email" id="email" name="email" autocomplete="email" required placeholder="name@beispiel.at" />
+          <span class="err" data-for="email"></span>
+        </div>
+        <div>
+          <label for="phone">Telefon <span class="opt">(optional)</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+43 …" />
+        </div>
+      </div>
+      <div class="field field--grid">
+        <div>
+          <label for="typ">Objekt</label>
+          <select id="typ" name="typ">
+            <option>Eigenheim</option>
+            <option>Landwirtschaft</option>
+            <option>Gewerbe / Industrie</option>
+            <option>PV-Freifläche</option>
+            <option>Hausverwaltung</option>
+          </select>
+        </div>
+        <div>
+          <label for="plz">PLZ / Ort</label>
+          <input type="text" id="plz" name="plz" placeholder="z. B. 2340 Mödling" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="msg">Nachricht <span class="opt">(optional)</span></label>
+        <textarea id="msg" name="msg" rows="3" placeholder="Anlagengröße, letzte Reinigung, Wünsche …"></textarea>
+      </div>
+      <button type="submit" class="btn btn--amber btn--block btn--lg">Angebot anfordern</button>
+      <p class="contact__ok" id="formOk" hidden>Danke! Ihre Anfrage ist eingegangen — wir melden uns binnen 48&nbsp;Stunden. <small>(Demo-Formular: noch nicht mit einem Postfach verbunden.)</small></p>
+      <p class="contact__priv">Mit dem Absenden stimmen Sie der Kontaktaufnahme zu. Keine Weitergabe an Dritte.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <span class="brand brand--foot">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26"><circle cx="16" cy="16" r="6" fill="var(--amber)"/><g stroke="var(--amber)" stroke-width="2" stroke-linecap="round"><line x1="16" y1="3" x2="16" y2="6.5"/><line x1="16" y1="25.5" x2="16" y2="29"/><line x1="3" y1="16" x2="6.5" y2="16"/><line x1="25.5" y1="16" x2="29" y2="16"/></g></svg>
+        </span>
+        <span class="brand__name">Helios<span>Rein</span></span>
+      </span>
+      <p>Professionelle Photovoltaik-Reinigung. Mehr Ertrag durch saubere Module.</p>
+    </div>
+    <div class="footer__col">
+      <h4>Leistungen</h4>
+      <a href="#leistungen">Eigenheim</a>
+      <a href="#leistungen">Landwirtschaft</a>
+      <a href="#leistungen">Gewerbe</a>
+      <a href="#abo">Wartungs-Abo</a>
+    </div>
+    <div class="footer__col">
+      <h4>Service</h4>
+      <a href="#rechner">ROI-Rechner</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#faq">FAQ</a>
+      <a href="#angebot">Kontakt</a>
+    </div>
+    <div class="footer__col footer__col--imp">
+      <h4>Impressum (Platzhalter)</h4>
+      <p>HeliosRein e.U.<br>Musterstraße 1, 1230 Wien<br>Freies Gewerbe „Reinigung von Objekten aller Art"<br>Mitglied der WKO Wien · UID: ATU00000000<br>hallo@heliosrein.at</p>
+    </div>
+  </div>
+  <div class="wrap footer__bar">
+    <span>© <span id="year"></span> HeliosRein. Alle Angaben ohne Gewähr.</span>
+    <span class="footer__links"><a href="#">Datenschutz</a> · <a href="#">AGB</a></span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
