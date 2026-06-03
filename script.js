@@ -132,7 +132,7 @@
     calc();
   }
 
-  /* ---------- Lead form validation (demo) ---------- */
+  /* ---------- Lead form: validate + submit to Netlify Forms ---------- */
   var form = $('#leadForm');
   if (form) {
     var ok = $('#formOk');
@@ -140,19 +140,50 @@
       var e = form.querySelector('.err[data-for="' + id + '"]');
       if (e) e.textContent = msg || '';
     };
+    var encode = function (data) {
+      return Object.keys(data).map(function (k) {
+        return encodeURIComponent(k) + '=' + encodeURIComponent(data[k]);
+      }).join('&');
+    };
+    var submitBtn = form.querySelector('button[type=submit]');
+
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var valid = true;
-      var name = $('#name'), email = $('#email');
-      showErr('name', ''); showErr('email', '');
+      var name = $('#name'), email = $('#email'), consent = $('#consent');
+      showErr('name', ''); showErr('email', ''); showErr('consent', '');
       if (!name.value.trim()) { showErr('name', 'Bitte geben Sie Ihren Namen an.'); valid = false; }
       var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRe.test(email.value.trim())) { showErr('email', 'Bitte eine gültige E-Mail angeben.'); valid = false; }
+      if (consent && !consent.checked) { showErr('consent', 'Bitte stimmen Sie der Datenverarbeitung zu.'); valid = false; }
       if (!valid) return;
-      ok.hidden = false;
-      form.querySelector('button[type=submit]').textContent = 'Gesendet ✓';
-      ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      form.reset();
+
+      // Collect all named fields for the Netlify submission.
+      var payload = {};
+      var fd = new FormData(form);
+      fd.forEach(function (v, k) { payload[k] = v; });
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Wird gesendet …';
+
+      var done = function () {
+        ok.hidden = false;
+        submitBtn.textContent = 'Gesendet ✓';
+        ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        form.reset();
+      };
+
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encode(payload)
+      }).then(function () {
+        done();
+      }).catch(function () {
+        // Fallback: let the browser do a native POST so the lead is not lost.
+        submitBtn.disabled = false;
+        form.submit();
+      });
     });
   }
 })();

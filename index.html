@@ -372,7 +372,11 @@
         <li><span>Gebiet</span>Wien · NÖ · Burgenland</li>
       </ul>
     </div>
-    <form class="contact__form" id="leadForm" novalidate>
+    <form class="contact__form" id="leadForm" name="anfrage" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/?anfrage=ok#angebot" novalidate>
+      <input type="hidden" name="form-name" value="anfrage" />
+      <p class="hp" hidden aria-hidden="true">
+        <label>Bitte dieses Feld leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+      </p>
       <div class="field">
         <label for="name">Name</label>
         <input type="text" id="name" name="name" autocomplete="name" required placeholder="Vor- und Nachname" />
@@ -409,9 +413,16 @@
         <label for="msg">Nachricht <span class="opt">(optional)</span></label>
         <textarea id="msg" name="msg" rows="3" placeholder="Anlagengröße, letzte Reinigung, Wünsche …"></textarea>
       </div>
+      <div class="field field--consent">
+        <label class="consent">
+          <input type="checkbox" id="consent" name="consent" value="ja" required />
+          <span>Ich stimme der Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage zu.</span>
+        </label>
+        <span class="err" data-for="consent"></span>
+      </div>
       <button type="submit" class="btn btn--amber btn--block btn--lg">Angebot anfordern</button>
-      <p class="contact__ok" id="formOk" hidden>Danke! Ihre Anfrage ist eingegangen — wir melden uns binnen 48&nbsp;Stunden. <small>(Demo-Formular: noch nicht mit einem Postfach verbunden.)</small></p>
-      <p class="contact__priv">Mit dem Absenden stimmen Sie der Kontaktaufnahme zu. Keine Weitergabe an Dritte.</p>
+      <p class="contact__ok" id="formOk" hidden>Danke! Ihre Anfrage ist eingegangen — wir melden uns binnen 48&nbsp;Stunden.</p>
+      <p class="contact__priv">Ihre Angaben verwenden wir ausschließlich zur Bearbeitung Ihrer Anfrage und geben sie nicht an Dritte weiter. Details im <a href="datenschutz.html">Datenschutz</a>.</p>
     </form>
   </div>
 </section>
@@ -445,13 +456,15 @@
       <a href="#angebot">Kontakt</a>
     </div>
     <div class="footer__col footer__col--imp">
-      <h4>Impressum (Platzhalter)</h4>
-      <p>HeliosRein e.U.<br>Musterstraße 1, 1230 Wien<br>Freies Gewerbe „Reinigung von Objekten aller Art"<br>Mitglied der WKO Wien · UID: ATU00000000<br>Tel: +43 660 184 72 93 · hallo@heliosrein.at</p>
+      <h4>Rechtliches</h4>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <p class="footer__addr">HeliosRein e.U.<br>Wien · NÖ · Burgenland<br>Tel: +43 660 184 72 93 · hallo@heliosrein.at</p>
     </div>
   </div>
   <div class="wrap footer__bar">
     <span>© <span id="year"></span> HeliosRein. Alle Angaben ohne Gewähr.</span>
-    <span class="footer__links"><a href="#">Datenschutz</a> · <a href="#">AGB</a></span>
+    <span class="footer__links"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
   </div>
 </footer>
 
